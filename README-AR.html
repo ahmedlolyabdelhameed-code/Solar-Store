@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سوق الطاقة الشمسية — خطوات التشغيل</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101828;--muted:#667085;--line:#e4e7ec;--brand:#0f6b52;--soft:#e7f4ef;--amber:#fef3c7;--amber-ink:#78350f}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:var(--ink);font-family:'Cairo',Tahoma,sans-serif;line-height:1.85;font-size:15.5px}
+.page{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+header{background:linear-gradient(135deg,#0b4c3a,#0f6b52 60%,#12805f);color:#fff;border-radius:16px;padding:26px 22px;margin-bottom:22px}
+header h1{margin:0 0 6px;font-size:23px}
+header p{margin:0;color:#d3ece3;font-size:14px}
+h2{font-size:18px;margin:30px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0}
+h3{font-size:15.5px;margin:18px 0 6px}
+p{margin:0 0 10px}
+ol,ul{margin:0 0 12px;padding-inline-start:20px}
+li{margin-bottom:8px}
+code{background:#eef2f6;border-radius:6px;padding:1px 6px;font-size:13.5px;direction:ltr;display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow:auto;direction:ltr;text-align:left;font-size:13px;line-height:1.65;font-family:ui-monospace,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;display:inline}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.note{background:var(--amber);border:1px solid #fde68a;color:var(--amber-ink);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:14px}
+.note.ok{background:var(--soft);border-color:#bfe3d5;color:#0a5c45}
+.k{display:inline-block;background:var(--brand);color:#fff;border-radius:8px;width:24px;height:24px;text-align:center;line-height:24px;font-size:13px;font-weight:700;margin-inline-end:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0 14px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right}
+th{background:#f9fafb;font-weight:700}
+.small{color:var(--muted);font-size:13px}
+@media print{body{background:#fff}.page{padding:0}header{background:#0f6b52}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>سوق الطاقة الشمسية — النسخة الأولى</h1>
+  <p>كتالوج أسعار موردين: المورد ينزل منتجاته وأسعاره، المشتري يقارن ويبعت طلب، وانت بتقفل الصفقة وتسجل العمولة. الملفات دي جاهزة للتشغيل على مشروع Supabase الجديد.</p>
+</header>
+
+<div class="card">
+  <h3 style="margin-top:0">الملفات اللي معاك</h3>
+  <table>
+    <tr><th>الملف</th><th>وظيفته</th></tr>
+    <tr><td><code>solar-market-v1.sql</code></td><td>قاعدة البيانات كلها: الجداول، الصلاحيات، الأقسام والمحافظات. بيتشغل مرة واحدة (وأي مرة تانية بأمان).</td></tr>
+    <tr><td><code>index.html</code></td><td>الموقع نفسه: الكتالوج + لوحة المورد + لوحة الإدارة. ملف واحد، مفيش أي build.</td></tr>
+    <tr><td><code>README-AR.html</code></td><td>الورقة دي.</td></tr>
+  </table>
+</div>
+
+<h2>١) شغّل ملف الـ SQL</h2>
+<ol>
+  <li><span class="k">1</span> افتح مشروع Supabase الجديد → من القائمة الشمال <b>SQL Editor</b> → <b>New query</b>.</li>
+  <li><span class="k">2</span> افتح ملف <code>solar-market-v1.sql</code> وانسخ محتواه كله والصقه، واضغط <b>Run</b>.</li>
+  <li><span class="k">3</span> المفروض تشوف <b>Success. No rows returned</b>. لو ظهر أي خطأ بالأحمر، ابعتلي نص الخطأ.</li>
+  <li><span class="k">4</span> جرّب تشغله تاني بنفس الطريقة. لازم ينجح برضه من غير أخطاء — ده معناه إنك تقدر تعيده في أي وقت من غير ما تضيع بيانات.</li>
+</ol>
+<div class="note">كل حاجة بتتعمل في schema اسمه <b>market</b>، يعني مفيش أي لمس للـ <code>public</code>. ولو حبيت تشيل كل حاجة يوم من الأيام: <code>drop schema market cascade;</code></div>
+
+<h2>٢) اعرض الـ schema (خطوة بيتنسى دايمًا)</h2>
+<ol>
+  <li><span class="k">1</span> <b>Project Settings</b> → <b>Data API</b> (في نسخ أقدم: <b>Settings</b> → <b>API</b>).</li>
+  <li><span class="k">2</span> في <b>Exposed schemas</b> اكتب <code>market</code> جنب <code>public</code> واضغط <b>Save</b>.</li>
+</ol>
+<div class="note">لو نسيته، الموقع هيفتح ويقولك "مش قادر أوصل لقاعدة البيانات". دي أشهر حاجة بتوقف التشغيل.</div>
+
+<h2>٣) اعمل حسابك كأدمن</h2>
+<ol>
+  <li><span class="k">1</span> <b>Authentication</b> → <b>Users</b> → <b>Add user</b> → <b>Create new user</b>.</li>
+  <li><span class="k">2</span> اكتب إيميلك وباسورد، وفعّل <b>Auto Confirm User</b> (مهم، وإلا الحساب هيقعد مستني تأكيد إيميل).</li>
+  <li><span class="k">3</span> ارجع لـ <b>SQL Editor</b> وشغّل السطر ده بإيميلك بالظبط:
+    <pre><code>insert into market.admins (email, note)
+values ('your@email.com', 'platform owner')
+on conflict (email) do nothing;</code></pre>
+  </li>
+  <li><span class="k">4</span> خلاص، الحساب ده بقى أدمن. الأدمن هو الوحيد اللي بيشوف الطلبات والصفقات والعمولة.</li>
+</ol>
+<div class="note ok">مينفعش أي مورد يرقّي نفسه لأدمن: قايمة الأدمن في جدول لوحده، والمورد مش قادر يكتب فيه ولا يغيّر دوره. اتأكدت من ده باختبارات على قاعدة بيانات حقيقية.</div>
+
+<h2>٤) حط مفاتيح المشروع في الموقع</h2>
+<ol>
+  <li><span class="k">1</span> <b>Project Settings</b> → <b>Data API</b>: انسخ <b>Project URL</b>.</li>
+  <li><span class="k">2</span> نفس الصفحة: انسخ <b>publishable key</b> (أو <b>anon public</b> في النسخ الأقدم).</li>
+  <li><span class="k">3</span> افتح <code>index.html</code> بأي محرر نصوص. في أول الملف هتلاقي السطرين دول، حط القيم مكانهم واحفظ:
+    <pre><code>const SUPABASE_URL = "PUT_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PUT_YOUR_PUBLISHABLE_KEY_HERE";</code></pre>
+  </li>
+</ol>
+<div class="note">المفتاح ده مفتاح عام (publishable)، مش سر، ومكتوب إنه يتحط في المتصفح. الحماية الحقيقية في صلاحيات قاعدة البيانات، مش في إخفاء المفتاح. <b>ممنوع</b> تحط <code>service_role</code> هنا.</div>
+
+<h2>٥) انشر الموقع على GitHub Pages</h2>
+<ol>
+  <li><span class="k">1</span> GitHub → <b>New repository</b> → اسم مثل <code>solar-market</code> → <b>Public</b> → Create.</li>
+  <li><span class="k">2</span> <b>Add file</b> → <b>Upload files</b> → ارفع <code>index.html</code> → Commit.</li>
+  <li><span class="k">3</span> <b>Settings</b> → <b>Pages</b> → Source: <b>Deploy from a branch</b> → Branch: <code>main</code> و Folder: <code>/ (root)</code> → Save.</li>
+  <li><span class="k">4</span> استنى دقيقة، واللينك هيبقى: <code>https://USERNAME.github.io/solar-market/</code></li>
+</ol>
+<div class="note">لو عدّلت الملف بعد كده، ارفع النسخة الجديدة فوق القديمة والموقع بيتحدث لوحده في دقيقة.</div>
+
+<h2>٦) متسيبش المشروع ينام (مهم)</h2>
+<p>الباقة المجانية بتوقف المشروع بعد 7 أيام من غير طلبات. انت عندك workflow بيصحّي المشروعين التانيين، ضيف عليه المشروع الجديد.</p>
+<ol>
+  <li><span class="k">1</span> في الريبو بتاع الـ workflow: <b>Settings</b> → <b>Secrets and variables</b> → <b>Actions</b> → <b>New repository secret</b>، ضيف اتنين:
+    <table>
+      <tr><th>الاسم</th><th>القيمة</th></tr>
+      <tr><td><code>MARKET_URL</code></td><td><code>https://xxxxx.supabase.co</code> (نفس الـ Project URL)</td></tr>
+      <tr><td><code>MARKET_KEY</code></td><td>نفس الـ publishable key</td></tr>
+    </table>
+  </li>
+  <li><span class="k">2</span> افتح ملف الـ workflow (تحت <code>.github/workflows/</code>) وضيف الخطوة دي جوّه <code>jobs: ... steps:</code> مع باقي الخطوات:
+    <pre><code>      - name: Keep market project awake
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" \
+            "${{ secrets.MARKET_URL }}/rest/v1/categories?select=slug&amp;limit=1" \
+            -H "apikey: ${{ secrets.MARKET_KEY }}" \
+            -H "Accept-Profile: market"</code></pre>
+  </li>
+  <li><span class="k">3</span> شغّله مرة يدوي (<b>Actions</b> → <b>Run workflow</b>) واتأكد إنه نجح. لو رجع <code>200</code> يبقى شغال.</li>
+</ol>
+
+<h2>٧) أول تجربة (اعملها بنفسك قبل ما تبعت اللينك لحد)</h2>
+<ol>
+  <li><span class="k">1</span> اعمل حساب مورد تجريبي: <b>Authentication</b> → <b>Users</b> → <b>Add user</b> (إيميل + باسورد + Auto Confirm).</li>
+  <li><span class="k">2</span> افتح الموقع → <b>دخول المورد</b> → ادخل بالحساب ده.</li>
+  <li><span class="k">3</span> املأ بيانات الشركة → احفظ → ضيف مخزن (المحافظة مطلوبة، والإحداثيات اختيارية) → ضيف منتج بالسعر والكمية → خليه <b>منشور</b>.</li>
+  <li><span class="k">4</span> ارجع لتاب <b>الشركة</b> وغيّر الحالة لـ <b>منشور</b>. مهم: لو الشركة مسودة، منتجاتها مش بتظهر لأي حد.</li>
+  <li><span class="k">5</span> افتح الموقع في نافذة خاصة (من غير تسجيل دخول): لازم تشوف المنتج في الكتالوج، واختار محافظة عشان تشوف المسافة.</li>
+  <li><span class="k">6</span> ابعت طلب من صفحة المنتج → ادخل بحسابك الأدمن → تاب <b>الطلبات</b> → الطلب لازم يكون موجود.</li>
+  <li><span class="k">7</span> تاب <b>الصفقات والعمولة</b> → سجل صفقة بمبلغ 100,000 ونسبة 1.5 → العمولة تطلع 1,500 لوحدها.</li>
+</ol>
+
+<h2>٨) اللي شغال فعلاً في النسخة دي</h2>
+<div class="card">
+<table>
+  <tr><th>الحاجة</th><th>الحالة</th></tr>
+  <tr><td>كتالوج عام من غير تسجيل دخول</td><td>شغال — ٦ أقسام (ألواح، إنفرترات، بطاريات، طلمبات، هياكل، كابلات)</td></tr>
+  <tr><td>بحث بالموديل/الماركة/القدرة + فلتر قسم ومحافظة + ترتيب بالسعر والأقرب</td><td>شغال</td></tr>
+  <tr><td>السعر بالجنيه، الكمية، حالة المخزون (موثّق / محدّث من المورد / بيانات قديمة)، تاريخ آخر تحديث</td><td>شغال — "بيانات قديمة" بتتحول لوحدها بعد 30 يوم</td></tr>
+  <tr><td>أكتر من مخزن للمورد + أقرب مخزن للمشتري بالمسافة</td><td>شغال — المسافة دقيقة لو المخزن له إحداثيات، وتقديرية بين مركز المحافظتين لو مفيش</td></tr>
+  <tr><td>طلب عرض سعر من صفحة المنتج (اسم + موبايل + كمية + ملاحظات)</td><td>شغال، والطلب بيوصل للإدارة بس</td></tr>
+  <tr><td>لوحة المورد: شركة، مخازن، منتجات، تحديث مخزون من شاشة واحدة</td><td>شغال</td></tr>
+  <tr><td>لوحة الإدارة: طلبات، موردين، منتجات، تسجيل صفقة وعمولة</td><td>شغال + إجمالي المبيعات والعمولة</td></tr>
+  <tr><td>صلاحيات على مستوى الصف (RLS): المشتري يشوف المنشور بس، المورد يكتب في بتاعه بس، الأدمن يشوف كل حاجة</td><td>شغال ومتختبر</td></tr>
+</table>
+</div>
+
+<h2>٩) اللي مش موجود بالقصد (المرحلة التانية)</h2>
+<ul>
+  <li><b>الدفع والتحصيل</b> (إنستاباي / تحويل / كارت)، والتسوية مع المورد، والاسترداد. النسخة دي بتجيب الطلب لحد بابك، والفلوس بتتقفل معاك بالتليفون.</li>
+  <li><b>الفواتير</b> — فاتورة المورد الضريبية وإيصال عمولة المنصة. مستنية رأي المحاسب.</li>
+  <li><b>حساب للمشتري</b> يتتبع طلباته، وتقييمات، ومفضلات.</li>
+  <li><b>المورد مش شايف الطلبات</b> — بتوصل للإدارة بس. ده مقصود في الأول عشان انت اللي بتقفل أول ٢٠–٣٠ صفقة بنفسك؛ بعد كده نفتحها للمورد.</li>
+  <li><b>إيميل/إشعار</b> أول ما يجي طلب. محتاج خدمة إيميل (Resend مجاني بحد معين) أو Edge Function — مش موجودة في النسخة دي.</li>
+  <li><b>خريطة</b> على الصفحة، و<b>اشتراكات سنوية</b> (5/12/25 ألف)، و<b>منتجات مميزة</b>، و<b>ترتيب الموردين المميزين</b>.</li>
+  <li><b>طلب عرض سعر منظم</b> للبالات والكونتينرات كصفحة لوحدها (دلوقتي بيتكتب في الملاحظات).</li>
+  <li><b>API للموردين الكبار</b> يربطوا مخزونهم، و<b>تعدد المخازن للمنتج الواحد</b> (المنتج بيتنسب لمخزن واحد).</li>
+</ul>
+
+<h2>١٠) أسئلة المحاسب (خدها له قبل المرحلة التانية)</h2>
+<ol>
+  <li>المشتري بياخد فاتورة ضريبية من <b>مين</b>: من المورد ولا من المنصة؟ وهل المنصة تقدر تطلع فاتورة وسيط/أمانة؟</li>
+  <li>عمولة المنصة: عليها فاتورة ضريبية ولا إيصال؟ ونسبة ض.ق.م كام؟</li>
+  <li>التحصيل باسم المورد (أمانة) — محتاج حساب منفصل أو عقد توكيل؟ إيه الشكل القانوني الأنضف؟</li>
+  <li>منظومة الفاتورة الإلكترونية: إلزامية على المنصة، على الموردين، ولا الاتنين؟</li>
+  <li>حد التسجيل في ض.ق.م (٥٠٠ ألف جنيه سنوي) — احنا فين منه، والاشتراك السنوي للمورد داخل في الحساب؟</li>
+  <li>التحويلات (إنستاباي/بنك): إيه إثبات التحصيل اللي نحتاجه في المراجعة، ونحتفظ بالإيصالات إزاي؟</li>
+</ol>
+
+<h2>١١) الأمان — إيه اللي متأمّن فعلاً</h2>
+<ul>
+  <li>الأدمن بس بيشوف الطلبات والصفقات والعمولات. المورد بيشوف منتجاته ومخازنه هو بس.</li>
+  <li>المشتري مش محتاج حساب، وبياناته بتوصل للإدارة بس، ومش قادر يقرأ أي طلب تاني.</li>
+  <li>المورد <b>مش قادر</b> يعلّم مخزونه "موثّق" — التوثيق من الإدارة بس، وأي محاولة بتتحول لـ"محدّث من المورد" تلقائي.</li>
+  <li>المورد <b>مش قادر</b> يغيّر دوره، ولا يضيف أدمن، ولا يعدّل منتجات مورد تاني.</li>
+  <li>المفتاح اللي في الموقع مفتاح عام. الحماية كلها في صلاحيات قاعدة البيانات، ومتختبرة على قاعدة بيانات حقيقية بأكتر من ٥٠ اختبار.</li>
+</ul>
+<div class="note">الحاجة الوحيدة اللي محتاجة انتباهك: <b>متحطش مفتاح service_role</b> في الملف أبدًا. ده بيتخطى كل الصلاحيات.</div>
+
+<h2>١٢) لو حصلت مشكلة</h2>
+<table>
+  <tr><th>اللي بيحصل</th><th>السبب</th><th>الحل</th></tr>
+  <tr><td>"مش قادر أوصل لقاعدة البيانات"</td><td><code>market</code> مش مضاف في Exposed schemas</td><td>خطوة ٢ فوق</td></tr>
+  <tr><td>نفس الرسالة برضه</td><td>الـ URL أو المفتاح غلط</td><td>راجع خطوة ٤، وخد بالك من المسافات الزايدة</td></tr>
+  <tr><td>"الإيميل أو الباسورد غلط" وانت متأكد منهم</td><td>المستخدم مش متأكد (Email Confirm)</td><td>Authentication → Users → اعمل Add user بـ Auto Confirm</td></tr>
+  <tr><td>منتج مش ظاهر في الكتالوج</td><td>الشركة "مسودة" أو المنتج "مسودة"</td><td>تاب الشركة → الحالة "منشور"، والمنتج → نشر</td></tr>
+  <tr><td>"التسجيل الذاتي مقفول"</td><td>طبيعي في النسخة الأولى</td><td>انت بتعمل حسابات الموردين من Supabase</td></tr>
+  <tr><td>لينك GitHub Pages بيدي 404</td><td>لسه بينشر أو الريبو Private</td><td>استنى دقيقة، وتأكد إن الريبو Public</td></tr>
+</table>
+
+<h2>١٣) تعديلات سريعة من غير كود كتير</h2>
+<p>كل الإعدادات في أول <code>index.html</code>:</p>
+<pre><code>const CFG = {
+  commissionPct: 1.5,   // النسبة الافتراضية للعمولة (تقدر تغيرها لكل صفقة)
+  staleDays: 30,        // بعد كام يوم من غير تحديث يبقى "بيانات قديمة"
+  whatsapp: ""          // رقم واتساب المنصة، يظهر زرار في صفحة الطلب
+};</code></pre>
+<p>قسم جديد:</p>
+<pre><code>insert into market.categories (slug, name_ar, name_en, sort_order)
+values ('services', 'خدمات وتركيب', 'Services', 70);</code></pre>
+
+<div class="note ok" style="margin-top:22px">
+  <b>اللي محتاج منك:</b> شغّل الـ SQL، اعرض الـ schema، اعمل حسابك أدمن، حط المفاتيح، ارفع على GitHub، وضيف المشروع على الـ keep-alive.
+  وبعدها جرّب الخطوات السبعة في قسم ٧ بنفسك. أي حاجة تقف، ابعتلي رسالة الخطأ زي ما هي.
+</div>
+
+</div>
+</body>
+</html>
+
